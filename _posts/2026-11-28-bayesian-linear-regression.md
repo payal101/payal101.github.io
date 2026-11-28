@@ -149,6 +149,7 @@ $$
 \right)
 \right],
 $$
+
 we obtain
 
 $$
