@@ -10,6 +10,10 @@ Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it 
 Fit an ordinary least squares model, and it underestimates the real value of the house.
 
 We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
+Epistemic uncertainty means uncertainty regarding the model and its parameters, lack of knowledge. Can I refer it as improper training data sets which do not accurately mimic the real-scenarios?
+Aleatoric uncertainty is inherent randomness,an example of a roll of dice was given,where in spite of knowing the variables theoretically you can predict.But in real life one can never predict the outcome of a dice roll.
+It could be epistemic if I can gather more knowledge about the variables but in true sense it is irreducible.
+
 
 $$
 p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I), \qquad p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)
@@ -165,6 +169,12 @@ $$
 ### [Implementing Bayesian Linear Regression](/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
 
 Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
+A python notebook implemented, with a deliberate epistemic uncertainty.
+What if the model never sees selected data points.How is the guarantee achieved on a fresh test data on which it is not trained?
+
+Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known.
+But real, world data sets do not have a pre-defined distribution. Quantifying the unknown makes it a bigger task to have a threshold for our model to make mistakes.
+
 
 ```python
 def fit_blr(Phi, y, alpha=1.0, beta=None):
