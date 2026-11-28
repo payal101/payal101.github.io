@@ -2,18 +2,18 @@
 layout: default
 ---
 <main class="post-shell">
-  <a class="back-link" href="{{ '/' | relative_url }}">← All writing</a>
+  <a class="back-link" href="{{ '/' | relative_url }}#notes">← All notes</a>
   <header class="post-header">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> Bayesian linear regression</p>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Notes from the margins</p>
     <h1>{{ page.title | escape }}</h1>
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       <span class="meta-divider"></span>
-      <span>Post 01</span>
+      <span>Bayesian linear regression</span>
     </div>
   </header>
   <article class="post-content" id="article">
     {{ content }}
   </article>
-  <a class="back-link bottom-back" href="{{ '/' | relative_url }}">← Back to the blog</a>
+  <a class="back-link bottom-back" href="{{ '/' | relative_url }}#notes">← Back to notes</a>
 </main>

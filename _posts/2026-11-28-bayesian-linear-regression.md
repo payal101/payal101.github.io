@@ -117,7 +117,7 @@ p(\mathbf{w}\mid\mathbf{t})
 \propto
 \exp\left[
 -\frac{1}{2}
-\left{
+\left\{
 \mathbf{w}^{\top}
 \left(
 S_0^{-1}
@@ -125,14 +125,13 @@ S_0^{-1}
 \beta\Phi^{\top}\Phi
 \right)
 \mathbf{w}
-
 - 2\mathbf{w}^{\top}
 \left(
 S_0^{-1}\mathbf{m}_0
 +
 \beta\Phi^{\top}\mathbf{t}
 \right)
-\right}
+\right\}
 \right].
 \end{aligned}
 $$
@@ -149,7 +148,6 @@ $$
 \mathbf{w}^{\top}S_N^{-1}\mathbf{w} - 2\mathbf{w}^{\top}S_N^{-1}\mathbf{m}_N
 \right)
 \right],
-
 $$
 we obtain
 
