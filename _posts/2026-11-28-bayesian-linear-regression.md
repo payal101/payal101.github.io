@@ -10,10 +10,10 @@ Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it 
 Fit an ordinary least squares model, and it underestimates the real value of the house.
 
 We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
-Epistemic uncertainty means uncertainty regarding the model and its parameters, lack of knowledge. Can I refer it as improper training data sets which do not accurately mimic the real-scenarios?
-Aleatoric uncertainty is inherent randomness,an example of a roll of dice was given,where in spite of knowing the variables theoretically you can predict.But in real life one can never predict the outcome of a dice roll.
-It could be epistemic if I can gather more knowledge about the variables but in true sense it is irreducible.
+To make predictions that reflect what a model actually knows, we have to separate two distinct sources of uncertainty:
 
+- **Epistemic uncertainty** is uncertainty about the model and its parameters due to a lack of knowledge—such as sparse training data, unobserved regions of the input space, or uncertainty over the true functional form. Because it stems from missing information, epistemic uncertainty is *reducible*: collecting more observations in sparse regions shrinks it.
+- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but never lets you predict the outcome of the next roll.
 
 $$
 p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I), \qquad p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)
