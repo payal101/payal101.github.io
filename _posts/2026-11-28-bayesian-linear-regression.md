@@ -146,6 +146,4 @@ Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael
 
 If a model suited for medical applications produce a set of images where in one of the true or probable images are not included in its output or it skipped the true predicted value, it could be named as risky.
 
-
-Imagine a world where in the model “malicously” or accidentally hid its output on the query we asked for.
-To control this or set a tolerance level “RCPS” or conformal prediction is a step to resolve this.
+To control this or set a threshold level for allowed mistakes, “RCPS” and conformal prediction is a step to resolve this which loosen the assumption for the distribution to exchangeability only.
