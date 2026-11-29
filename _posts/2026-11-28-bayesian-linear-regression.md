@@ -5,169 +5,70 @@ date: 2026-11-28
 permalink: /bayesian-linear-regression/
 ---
 
-You want to build a machine learning model to predict house prices.
-Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it to predict the price of a 5,000 sqft house.
-Fit an ordinary least squares model, and it underestimates the real value of the house.
+Suppose you train a regression model on house prices from 1980–2020 for 1,500 sqft homes and ask it to predict the price of a 5,000 sqft house. Fit an Ordinary Least Squares (OLS) model, and it not only misestimates the extrapolated value—it also assigns the exact same error band at 5,000 sqft as it does at 1,500 sqft, blind to the fact that it has seen no data in that regime.
 
-We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
-To make predictions that reflect what a model actually knows, we have to separate two distinct sources of uncertainty:
+To make predictions that reflect what a model actually knows, we separate two distinct sources of uncertainty:
 
 - **Epistemic uncertainty** is uncertainty about the model and its parameters due to a lack of knowledge—such as sparse training data, unobserved regions of the input space, or uncertainty over the true functional form. Because it stems from missing information, epistemic uncertainty is *reducible*: collecting more observations in sparse regions shrinks it.
-- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but never lets you predict the outcome of the next roll.
+- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but does not let you predict the outcome of the next roll.
 
-$$
-p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I), \qquad p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)
-$$
+With a Gaussian likelihood $p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I)$ (where $\beta = 1/\sigma^2$ is noise precision) and a zero-mean isotropic Gaussian prior $p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)$ (where $\alpha$ is prior precision), Bayes' rule gives a Gaussian posterior $p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N)$:
 
-$$
-S_N^{-1} = \alpha I + \beta\Phi^\top\Phi, \qquad \mathbf{m}_N = \beta S_N \Phi^\top \mathbf{t}
-$$
+$$S_N^{-1} = \alpha I + \beta\Phi^\top\Phi, \qquad \mathbf{m}_N = \beta S_N \Phi^\top \mathbf{t}$$
+
+Marginalizing over all plausible weights $\mathbf{w}$ at a test input $\mathbf{x}_*$ separates the predictive variance into aleatoric and epistemic components:
+
+$$p(t_* \mid \mathbf{x}_*, \mathbf{t}) = \mathcal{N}\left(t_*; \; \mathbf{m}_N^\top\boldsymbol{\phi}(\mathbf{x}_*), \; \underbrace{\beta^{-1}}_{\text{aleatoric}} + \underbrace{\boldsymbol{\phi}(\mathbf{x}_*)^\top S_N \boldsymbol{\phi}(\mathbf{x}_*)}_{\text{epistemic}}\right)$$
+
 <details>
 <summary><strong>Click to expand derivation</strong></summary>
 
-$$
-p(t_* \mid \mathbf{x}_*, \mathbf{t}) = \mathcal{N}\left(t_*; \; \mathbf{m}_N^\top\boldsymbol{\phi}(\mathbf{x}_*), \; \underbrace{\beta^{-1}}_{\text{aleatoric}} + \underbrace{\boldsymbol{\phi}(\mathbf{x}_*)^\top S_N \boldsymbol{\phi}(\mathbf{x}_*)}_{\text{epistemic}}\right)
-$$
+#### Derivation of the Posterior Distribution
 
-### Derivation of the Posterior Distribution
-
-$$
-t_n = \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) + \epsilon_n, \qquad \epsilon_n \sim \mathcal{N}(0, \beta^{-1})
-$$
+$$t_n = \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) + \epsilon_n, \qquad \epsilon_n \sim \mathcal{N}(0, \beta^{-1})$$
 
 Therefore,
 
-$$
-t_n \mid \mathbf{w} \sim \mathcal{N} \left( \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n), \beta^{-1} \right).
-$$
+$$t_n \mid \mathbf{w} \sim \mathcal{N} \left( \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n), \beta^{-1} \right).$$
 
-For $N$ observations,
+For $N$ observations $\mathcal{D} = \left\{ (\mathbf{x}_n, t_n) \right\}_{n=1}^{N}$, assuming the observations are conditionally independent:
 
-$$
-\mathcal{D} = \left\{ (\mathbf{x}_n, t_n) \right\}_{n=1}^{N}.
-$$
+$$\begin{aligned} p(\mathbf{t}\mid\mathbf{w}) &= \prod_{n=1}^{N} p(t_n\mid\mathbf{w}) \\ &= \prod_{n=1}^{N} \mathcal{N} \left( t_n; \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n), \beta^{-1} \right). \end{aligned}$$
 
-Assuming that the observations are conditionally independent,
+Using $\mathcal{N}(t; \mu, \beta^{-1}) = \left(\frac{\beta}{2\pi}\right)^{1/2} \exp \left[ -\frac{\beta}{2}(t-\mu)^2 \right]$, we get:
 
-$$
-\begin{aligned} p(\mathbf{t}\mid\mathbf{w}) &= \prod_{n=1}^{N} p(t_n\mid\mathbf{w}) \\ &= \prod_{n=1}^{N} \mathcal{N} \left( t_n; \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n), \beta^{-1} \right). \end{aligned}
-$$
+$$\begin{aligned} p(\mathbf{t}\mid\mathbf{w}) &= \prod_{n=1}^{N} \left(\frac{\beta}{2\pi}\right)^{1/2} \exp \left[ -\frac{\beta}{2} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 \right] \\ &= \left(\frac{\beta}{2\pi}\right)^{N/2} \exp \left[ -\frac{\beta}{2} \sum_{n=1}^{N} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 \right]. \end{aligned}$$
 
-Using
+Define the target vector $\mathbf{t}$ and design matrix $\Phi$:
 
-$$
-\mathcal{N}(t; \mu, \beta^{-1}) = \left(\frac{\beta}{2\pi}\right)^{1/2} \exp \left[ -\frac{\beta}{2}(t-\mu)^2 \right],
-$$
+$$\mathbf{t} = \begin{bmatrix} t_1 \\ t_2 \\ \vdots \\ t_N \end{bmatrix}, \qquad \Phi = \begin{bmatrix} \boldsymbol{\phi}(\mathbf{x}_1)^{\top} \\ \boldsymbol{\phi}(\mathbf{x}_2)^{\top} \\ \vdots \\ \boldsymbol{\phi}(\mathbf{x}_N)^{\top} \end{bmatrix} \implies \Phi\mathbf{w} = \begin{bmatrix} \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_1) \\ \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_2) \\ \vdots \\ \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_N) \end{bmatrix}.$$
 
-we get
+Hence, $\sum_{n=1}^{N} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 = (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w})$, giving:
 
-$$
-\begin{aligned} p(\mathbf{t}\mid\mathbf{w}) &= \prod_{n=1}^{N} \left(\frac{\beta}{2\pi}\right)^{1/2} \exp \left[ -\frac{\beta}{2} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 \right] \\ &= \left(\frac{\beta}{2\pi}\right)^{N/2} \exp \left[ -\frac{\beta}{2} \sum_{n=1}^{N} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 \right]. \end{aligned}
-$$
-
-Define the target vector
-
-$$
-\mathbf{t} = \begin{bmatrix} t_1 \\ t_2 \\ \vdots \\ t_N \end{bmatrix}
-$$
-
-and the design matrix
-
-$$
-\Phi = \begin{bmatrix} \boldsymbol{\phi}(\mathbf{x}_1)^{\top} \\ \boldsymbol{\phi}(\mathbf{x}_2)^{\top} \\ \vdots \\ \boldsymbol{\phi}(\mathbf{x}_N)^{\top} \end{bmatrix}.
-$$
-
-Then
-
-$$
-\Phi\mathbf{w} = \begin{bmatrix} \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_1) \\ \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_2) \\ \vdots \\ \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_N) \end{bmatrix}.
-$$
-
-Hence,
-
-$$
-\sum_{n=1}^{N} \left( t_n - \mathbf{w}^{\top}\boldsymbol{\phi}(\mathbf{x}_n) \right)^2 = (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w}).
-$$
-
-Therefore,
-
-$$
-\boxed{ p(\mathbf{t}\mid\mathbf{w}) = \left(\frac{\beta}{2\pi}\right)^{N/2} \exp \left[ -\frac{\beta}{2} (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w}) \right] = \mathcal{N} \left( \mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I \right) }
-$$
+$$\boxed{ p(\mathbf{t}\mid\mathbf{w}) = \left(\frac{\beta}{2\pi}\right)^{N/2} \exp \left[ -\frac{\beta}{2} (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w}) \right] = \mathcal{N} \left( \mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I \right) }$$
 
 with $\mathbb{E}[\mathbf{t}\mid\mathbf{w}] = \Phi\mathbf{w}$ and $\operatorname{Cov}[\mathbf{t}\mid\mathbf{w}] = \beta^{-1}I$.
 
-Now assume the prior
+Now assume the prior $p(\mathbf{w}) = \mathcal{N} (\mathbf{w}; \mathbf{m}_0, S_0)$. By Bayes' rule ($p(\mathbf{w}\mid\mathbf{t}) \propto p(\mathbf{t}\mid\mathbf{w})p(\mathbf{w})$):
 
-$$
-p(\mathbf{w}) = \mathcal{N} (\mathbf{w}; \mathbf{m}_0, S_0).
-$$
+$$\begin{aligned} p(\mathbf{w}\mid\mathbf{t}) &\propto \exp \left[ -\frac{\beta}{2} (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w}) \right] \\ &\qquad\times \exp \left[ -\frac{1}{2} (\mathbf{w} - \mathbf{m}_0)^{\top} S_0^{-1} (\mathbf{w} - \mathbf{m}_0) \right]. \end{aligned}$$
 
-By Bayes' rule,
+Expanding the terms involving $\mathbf{w}$:
 
-$$
-p(\mathbf{w}\mid\mathbf{t}) \propto p(\mathbf{t}\mid\mathbf{w})p(\mathbf{w}).
-$$
+$$\begin{aligned} p(\mathbf{w}\mid\mathbf{t}) \propto \exp\left[ -\frac{1}{2} \left\{ \mathbf{w}^{\top} \left( S_0^{-1} + \beta\Phi^{\top}\Phi \right) \mathbf{w} - 2\mathbf{w}^{\top} \left( S_0^{-1}\mathbf{m}_0 + \beta\Phi^{\top}\mathbf{t} \right) \right\} \right]. \end{aligned}$$
 
-Therefore,
+Comparing with $\mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N) \propto \exp \left[ -\frac{1}{2} \left( \mathbf{w}^{\top}S_N^{-1}\mathbf{w} - 2\mathbf{w}^{\top}S_N^{-1}\mathbf{m}_N \right) \right]$, we obtain:
 
-$$
-\begin{aligned} p(\mathbf{w}\mid\mathbf{t}) &\propto \exp \left[ -\frac{\beta}{2} (\mathbf{t} - \Phi\mathbf{w})^{\top} (\mathbf{t} - \Phi\mathbf{w}) \right] \\ &\qquad\times \exp \left[ -\frac{1}{2} (\mathbf{w} - \mathbf{m}_0)^{\top} S_0^{-1} (\mathbf{w} - \mathbf{m}_0) \right]. \end{aligned}
-$$
-
-### Expanding the terms involving $\mathbf{w}$,
-
-$$
-\begin{aligned}
-p(\mathbf{w}\mid\mathbf{t})
-\propto
-\exp\left[
--\frac{1}{2}
-\left\{
-\mathbf{w}^{\top}
-\left(
-S_0^{-1}
-+
-\beta\Phi^{\top}\Phi
-\right)
-\mathbf{w}
-- 2\mathbf{w}^{\top}
-\left(
-S_0^{-1}\mathbf{m}_0
-+
-\beta\Phi^{\top}\mathbf{t}
-\right)
-\right\}
-\right].
-\end{aligned}
-$$
-
-Comparing with
-
-$$
-\mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N)
-\propto
-\exp
-\left[
--\frac{1}{2}
-\left(
-\mathbf{w}^{\top}S_N^{-1}\mathbf{w} - 2\mathbf{w}^{\top}S_N^{-1}\mathbf{m}_N
-\right)
-\right],
-$$
-
-we obtain
-
-$$
-\boxed{ p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N} (\mathbf{w}; \mathbf{m}_N, S_N) }
-$$
+$$\boxed{ p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N} (\mathbf{w}; \mathbf{m}_N, S_N) }$$
 
 where
 
-$$
-\boxed{ S_N = \left( S_0^{-1} + \beta\Phi^{\top}\Phi \right)^{-1}, \qquad \mathbf{m}_N = S_N \left( S_0^{-1}\mathbf{m}_0 + \beta\Phi^{\top}\mathbf{t} \right). }
-$$
+$$\boxed{ S_N = \left( S_0^{-1} + \beta\Phi^{\top}\Phi \right)^{-1}, \qquad \mathbf{m}_N = S_N \left( S_0^{-1}\mathbf{m}_0 + \beta\Phi^{\top}\mathbf{t} \right). }$$
+
+Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$ gives the isotropic expressions above.
+
 </details>
+
 ### [Implementing Bayesian Linear Regression](/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
 
 Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
