@@ -132,7 +132,14 @@ $$
 \hat{y}(x_{\ast}) \pm t_{1-\alpha/2,\, N-M} \cdot \hat{\sigma}\sqrt{1 + \boldsymbol{\phi}(x_{\ast})^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_{\ast})}
 $$
 
-which does widen away from training data through the leverage term $\boldsymbol{\phi}(x_*)^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_*)$—both frequentist regression intervals and Bayesian predictive intervals still rely on strong parametric assumptions. Specifically, both assume that the true function lies within our chosen degree-5 polynomial space and that observation noise is homoscedastic and Gaussian. When real-world data violates those assumptions or shifts inside an unseen region, neither interval carries a distribution-free guarantee of covering fresh test observations.
+which does widen away from training data through the leverage term 
+
+
+$$
+\boldsymbol{\phi}(x_*)^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_*)
+$$
+
+both frequentist regression intervals and Bayesian predictive intervals still rely on strong parametric assumptions. Specifically, both assume that the true function lies within our chosen degree-5 polynomial space and that observation noise is homoscedastic and Gaussian. When real-world data violates those assumptions or shifts inside an unseen region, neither interval carries a distribution-free guarantee of covering fresh test observations.
 
 Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael I. Jordan) for Learn then Test / Risk-Controlling Prediction Sets (RCPS, Bates et al., JACM 2021) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
 
