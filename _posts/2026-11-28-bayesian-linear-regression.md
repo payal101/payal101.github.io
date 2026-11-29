@@ -125,3 +125,13 @@ print('Posterior mean weights:', posterior_mean)
 
 ![OLS vs BLR 90% predictive band](/assets/images/epistemic_gap_plot_2.png)
 *Figure 2: Degree-5 polynomial fit comparing Ordinary Least Squares (left) against Bayesian Linear Regression (right, $\alpha = 1.0$, $\beta = 1/0.35^2$)[cite: 2]. OLS assigns a uniform residual half-width ($0.55$) across the entire domain, whereas the BLR $90\%$ predictive band widens through the unobserved gap and near the boundaries ($x = \pm 3$) where data density drops[cite: 2].*
+
+Such is the case with the work by Anastanious. (Distribution Free Risk Prediction Sets) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
+
+
+If a model suited for medical applications produce a set of images where in one of the true or probable images are not included in its output or it skipped the true predicted value, it could be named as risky.
+
+
+Imagine a world where in the model “malicously” or accidentally hid its output on the query we asked for.
+To control this or set a tolerance level “RCPS” or conformal prediction is a step to resolve this.
+
