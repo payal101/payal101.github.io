@@ -22,6 +22,8 @@ $$
 $$
 S_N^{-1} = \alpha I + \beta\Phi^\top\Phi, \qquad \mathbf{m}_N = \beta S_N \Phi^\top \mathbf{t}
 $$
+<details>
+<summary><strong>Click to expand derivation</strong></summary>
 
 $$
 p(t_* \mid \mathbf{x}_*, \mathbf{t}) = \mathcal{N}\left(t_*; \; \mathbf{m}_N^\top\boldsymbol{\phi}(\mathbf{x}_*), \; \underbrace{\beta^{-1}}_{\text{aleatoric}} + \underbrace{\boldsymbol{\phi}(\mathbf{x}_*)^\top S_N \boldsymbol{\phi}(\mathbf{x}_*)}_{\text{epistemic}}\right)
@@ -165,7 +167,7 @@ where
 $$
 \boxed{ S_N = \left( S_0^{-1} + \beta\Phi^{\top}\Phi \right)^{-1}, \qquad \mathbf{m}_N = S_N \left( S_0^{-1}\mathbf{m}_0 + \beta\Phi^{\top}\mathbf{t} \right). }
 $$
-
+</details>
 ### [Implementing Bayesian Linear Regression](/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
 
 Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
