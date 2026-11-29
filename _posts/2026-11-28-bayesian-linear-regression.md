@@ -126,6 +126,8 @@ print('Posterior mean weights:', posterior_mean)
 *Figure 2: Degree-5 polynomial fit comparing Ordinary Least Squares (left) against Bayesian Linear Regression (right, $\alpha = 1.0$, $\beta = 1/0.35^2$)[cite: 2]. OLS assigns a uniform residual half-width ($0.55$) across the entire domain, whereas the BLR $90\%$ predictive band widens through the unobserved gap and near the boundaries ($x = \pm 3$) where data density drops[cite: 2].*
 
 In Figure 2, our OLS baseline uses a constant residual half-width ($\hat{y}(x_*) \pm 1.645\hat{\sigma} \approx \pm 0.55$), which ignores parameter estimation error and keeps the band flat across the unobserved gap. Even if we use the full classical frequentist prediction interval for linear regression:
+
+
 $$
 \hat{y}(x_{\ast}) \pm t_{1-\alpha/2,\, N-M} \cdot \hat{\sigma}\sqrt{1 + \boldsymbol{\phi}(x_{\ast})^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_{\ast})}
 $$
