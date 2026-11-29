@@ -3,7 +3,7 @@
 
 You want to build a machine learning model to predict house prices.
 Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it to predict the price of a 5,000 sqft house.
-Fit an ordinary least squares model, and it underestimates the real value of the house.
+An ordinary least squares model may produce an unreliable prediction because the training data provides little information about this region of the input space.
 
 
 We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
