@@ -5,13 +5,16 @@ date: 2026-11-28
 permalink: /bayesian-linear-regression/
 ---
 
-Suppose you train a regression model on house prices from 1980–2020 for 1,500 sqft homes and ask it to predict the price of a 5,000 sqft house. Fit an Ordinary Least Squares (OLS) model, and it not only misestimates the extrapolated value—it also assigns the exact same error band at 5,000 sqft as it does at 1,500 sqft, blind to the fact that it has seen no data in that regime.
 
-To make predictions that reflect what a model actually knows, we separate two distinct sources of uncertainty:
+You want to build a machine learning model to predict house prices.
+Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it to predict the price of a 5,000 sqft house.
+Fit an ordinary least squares model, and it underestimates the real value of the house.
+
+We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
+To make predictions that reflect what a model actually knows, we have to separate two distinct sources of uncertainty:
 
 - **Epistemic uncertainty** is uncertainty about the model and its parameters due to a lack of knowledge—such as sparse training data, unobserved regions of the input space, or uncertainty over the true functional form. Because it stems from missing information, epistemic uncertainty is *reducible*: collecting more observations in sparse regions shrinks it.
-- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but does not let you predict the outcome of the next roll.
-
+- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but never lets you predict the outcome of the next roll.
 With a Gaussian likelihood $p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I)$ (where $\beta = 1/\sigma^2$ is noise precision) and a zero-mean isotropic Gaussian prior $p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)$ (where $\alpha$ is prior precision), Bayes' rule gives a Gaussian posterior $p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N)$:
 
 $$S_N^{-1} = \alpha I + \beta\Phi^\top\Phi, \qquad \mathbf{m}_N = \beta S_N \Phi^\top \mathbf{t}$$
