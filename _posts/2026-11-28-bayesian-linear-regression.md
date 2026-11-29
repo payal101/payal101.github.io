@@ -1,3 +1,4 @@
+
 ---
 layout: post
 title: "Bayesian Linear Regression"
@@ -16,6 +17,7 @@ To make predictions that reflect what a model actually knows, we have to separat
 
 - **Epistemic uncertainty** is uncertainty about the model and its parameters due to a lack of knowledge—such as sparse training data, unobserved regions of the input space, or uncertainty over the true functional form. Because it stems from missing information, epistemic uncertainty is *reducible*: collecting more observations in sparse regions shrinks it.
 - **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but never lets you predict the outcome of the next roll.
+
 With a Gaussian likelihood $p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I)$ (where $\beta = 1/\sigma^2$ is noise precision) and a zero-mean isotropic Gaussian prior $p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)$ (where $\alpha$ is prior precision), Bayes' rule gives a Gaussian posterior $p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N)$:
 
 $$S_N^{-1} = \alpha I + \beta\Phi^\top\Phi, \qquad \mathbf{m}_N = \beta S_N \Phi^\top \mathbf{t}$$
@@ -81,11 +83,6 @@ What if the model never sees selected data points.How is the guarantee achieved 
 
 Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known. But real world data sets do not have a pre-defined distribution. We would like to create predictive intervals i.e a range of possible outputs when the distribution is not known.
 
-A Python notebook implemented, with a deliberate epistemic uncertainty gap. What if the model never sees selected data points? How is the guarantee achieved on fresh test data on which it is not trained?
-
-Frequentist approaches such as OLS and MLE generally give point estimates, while the Bayesian approach goes a step further by providing a posterior predictive distribution.
-
-Bayesian linear regression does well at quantifying uncertainty under its assumed likelihood and prior distributions. But real-world datasets may not follow these assumptions. We would like to create predictive intervals, i.e. a range of possible outputs, while obtaining statistical guarantees without requiring the underlying data distribution to be fully specified.
 ```python
 def fit_blr(Phi, y, alpha=1.0, beta=None):
     """Fit Gaussian-prior Bayesian linear regression.
@@ -132,6 +129,7 @@ print('Posterior mean weights:', posterior_mean)
 
 Frequentist approach have tools such as Z-test and T-Tests which give a constant interval irrespective of the output. While Bayesian Approach gives a conservative i.e inflated prediction sets .
 Both ways of thinking run into the problem of underfitting or overfitting.
+
 \[
 \bar X \pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
 \]
@@ -149,22 +147,3 @@ If a model suited for medical applications produce a set of images where in one 
 
 Imagine a world where in the model “malicously” or accidentally hid its output on the query we asked for.
 To control this or set a tolerance level “RCPS” or conformal prediction is a step to resolve this.
-
-Such is the case with the work on Distribution-Free Risk Controlling Prediction Sets (RCPS), wherein the goal is to control a specified risk associated with prediction sets, even when the underlying distribution is unknown.
-
-The posterior predictive property of Bayesian Linear Regression gives us a point prediction through its mean, while its variance captures both aleatoric and epistemic uncertainty.
-
-If a model suited for medical applications produces a set of images wherein the true or probable image is not included in its output, it could be considered risky.
-
-Imagine a world wherein the model "maliciously" or accidentally hides its output on the query we asked for.
-
-To control this or set a tolerance level for the risk, RCPS or conformal prediction offers a statistical framework.
-
-Frequentist approaches also provide tools such as Z-tests and t-tests to construct confidence intervals. However, confidence intervals and prediction intervals are different, and their widths need not be constant. Bayesian approaches, meanwhile, construct predictive intervals using the posterior predictive distribution.
-
-Both approaches rely on assumptions, and model misspecification can lead to unreliable uncertainty estimates.
-
-Instead, we want a flexible approach wherein we can control the risk associated with prediction sets on unseen data.
-
-Ordinary least squares can fail to give reliable intervals under distribution shift.
-
