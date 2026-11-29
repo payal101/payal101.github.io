@@ -130,14 +130,36 @@ print('Posterior mean weights:', posterior_mean)
 Frequentist approach have tools such as Z-test and T-Tests which give a constant interval irrespective of the output. While Bayesian Approach gives a conservative i.e inflated prediction sets .
 Both ways of thinking run into the problem of underfitting or overfitting.
 
-\[
-\bar X \pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
-\]
+Frequentist approaches also provide tools such as Z-tests and t-tests to construct confidence intervals.
 
-\[
-\bar X \pm t_{n-1,1-\alpha/2}
-\frac{s}{\sqrt n}
-\]
+**Z-interval (when the population standard deviation is known):**
+
+$$
+\boxed{
+\bar X \pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
+}
+$$
+
+**t-interval (when the population standard deviation is unknown):**
+
+$$
+\boxed{
+\bar X \pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n}
+}
+$$
+
+Where:
+- $\bar X$ is the sample mean.
+- $n$ is the sample size.
+- $\sigma$ is the population standard deviation.
+- $s$ is the sample standard deviation.
+- $z_{1-\alpha/2}$ is the critical value from the standard normal distribution.
+- $t_{n-1,1-\alpha/2}$ is the critical value from the t-distribution with $n-1$ degrees of freedom.
+- $1-\alpha$ is the confidence level.
+
+For a 95% confidence interval, $\alpha = 0.05$.
+
+These intervals estimate the population mean, rather than predicting an individual future observation.
 
 Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael I. Jordan) for Learn then Test / Risk-Controlling Prediction Sets (RCPS, Bates et al., JACM 2021) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
 
