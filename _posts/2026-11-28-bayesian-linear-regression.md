@@ -1,10 +1,4 @@
 
----
-layout: post
-title: "Bayesian Linear Regression"
-date: 2026-11-28
-permalink: /bayesian-linear-regression/
----
 
 
 You want to build a machine learning model to predict house prices.
