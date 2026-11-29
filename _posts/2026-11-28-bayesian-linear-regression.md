@@ -78,8 +78,7 @@ Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
 A python notebook implemented, with a deliberate epistemic uncertainty.
 What if the model never sees selected data points.How is the guarantee achieved on a fresh test data on which it is not trained?
 
-Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known.
-But real, world data sets do not have a pre-defined distribution. Quantifying the unknown makes it a bigger task to have a threshold for our model to make mistakes.
+Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known. But real world data sets do not have a pre-defined distribution. We would like to create predictive intervals i.e a range of possible outputs when the distribution is not known.
 
 
 ```python
