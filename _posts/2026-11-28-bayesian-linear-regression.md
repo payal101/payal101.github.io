@@ -125,39 +125,13 @@ print('Posterior mean weights:', posterior_mean)
 ![OLS vs BLR 90% predictive band](/assets/images/epistemic_gap_plot_2.png)
 *Figure 2: Degree-5 polynomial fit comparing Ordinary Least Squares (left) against Bayesian Linear Regression (right, $\alpha = 1.0$, $\beta = 1/0.35^2$)[cite: 2]. OLS assigns a uniform residual half-width ($0.55$) across the entire domain, whereas the BLR $90\%$ predictive band widens through the unobserved gap and near the boundaries ($x = \pm 3$) where data density drops[cite: 2].*
 
-Frequentist approach have tools such as Z-test and T-Tests which give a constant interval irrespective of the output. While Bayesian Approach gives a conservative i.e inflated prediction sets .
-Both ways of thinking run into the problem of underfitting or overfitting.
-
-Frequentist approaches also provide tools such as Z-tests and t-tests to construct confidence intervals.
-
-**Z-interval (when the population standard deviation is known):**
+In Figure 2, our OLS baseline uses a constant residual half-width ($\hat{y}(x_*) \pm 1.645\hat{\sigma} \approx \pm 0.55$), which ignores parameter estimation error and keeps the band flat across the unobserved gap. Even if we use the full classical frequentist prediction interval for linear regression:
 
 $$
-\boxed{
-\bar X \pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
-}
+\hat{y}(x_*) \pm t_{1-\alpha/2,\, N-M} \cdot \hat{\sigma}\sqrt{1 + \boldsymbol{\phi}(x_*)^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_*)}
 $$
 
-**t-interval (when the population standard deviation is unknown):**
-
-$$
-\boxed{
-\bar X \pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n}
-}
-$$
-
-Where:
-- $\bar X$ is the sample mean.
-- $n$ is the sample size.
-- $\sigma$ is the population standard deviation.
-- $s$ is the sample standard deviation.
-- $z_{1-\alpha/2}$ is the critical value from the standard normal distribution.
-- $t_{n-1,1-\alpha/2}$ is the critical value from the t-distribution with $n-1$ degrees of freedom.
-- $1-\alpha$ is the confidence level.
-
-For a 95% confidence interval, $\alpha = 0.05$.
-
-These intervals estimate the population mean, rather than predicting an individual future observation.
+—which does widen away from training data through the leverage term $\boldsymbol{\phi}(x_*)^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_*)$—both frequentist regression intervals and Bayesian predictive intervals still rely on strong parametric assumptions. Specifically, both assume that the true function lies within our chosen degree-5 polynomial space and that observation noise is homoscedastic and Gaussian. When real-world data violates those assumptions or shifts inside an unseen region, neither interval carries a distribution-free guarantee of covering fresh test observations.
 
 Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael I. Jordan) for Learn then Test / Risk-Controlling Prediction Sets (RCPS, Bates et al., JACM 2021) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
 
