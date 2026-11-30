@@ -1,0 +1,37 @@
+## Setting: Regression and Conformal Prediction
+
+Suppose you have a predictor trained on a training set. Your data is split into three parts: **50% training data**, **25% calibration data**, and **25% test data** (reserved for final evaluation).
+
+You train your predictor $\hat{f}$ strictly on the training set $(x_i, y_i) \in \mathcal{D}_{\text{train}}$. For conformal prediction, you use the separate calibration set $\{(X_1, Y_1), \dots, (X_n, Y_n)\}$ of size $n$, which the model has **never seen** during training, and then ask the predictor to predict for a new test point $X_{n+1}$.
+
+Each calibration point produces a residual:
+
+$$R_i = \bigl|Y_i - \hat{f}(X_i)\bigr|$$
+
+The $R_i$'s are arranged in ascending order (rank-wise): $R_{(1)} \le R_{(2)} \le \dots \le R_{(n)}$.
+
+For a target coverage level $1-\alpha$ on $X_{n+1}$, you are guaranteeing—with probability at least $1-\alpha$—that your new residual error will not be worse than the $k$-th smallest residual error from the calibration set.
+
+Your prediction interval for this prediction has a radius equal to the $k$-th smallest residual, where $k = \lceil (1-\alpha)(n+1) \rceil$. Rounding up (taking the ceiling) is required since the rank $k$ must be an integer, and $n$ is the size of the calibration set.
+
+With this setting, you get two things:
+1. A prediction interval $\widehat{C}_{n+1}$ for the true response $Y_{n+1}$.
+2. A finite-sample coverage guarantee of at least $1-\alpha$.
+
+### Computing the Quantile / Residual Threshold $\hat{q}$
+
+1. Sort the calibration residuals in ascending order: $R_{(1)} \le \dots \le R_{(n)}$.
+2. Pick $\hat{q} = R_{(k)}$, the calibration residual at rank $k = \lceil (1-\alpha)(n+1) \rceil$.
+3. Use $\hat{q}$ to construct the prediction interval for $X_{n+1}$:
+
+$$\widehat{C}_{n+1} = \bigl[\hat{f}(X_{n+1}) - \hat{q},\; \hat{f}(X_{n+1}) + \hat{q}\bigr]$$
+
+Later, after observing the true value $Y_{n+1}$, we define its residual as:
+
+$$R_{n+1} = \bigl|Y_{n+1} - \hat{f}(X_{n+1})\bigr|$$
+
+Whenever the new residual is at most the $k$-th rank threshold ($R_{n+1} \le \hat{q}$), the true value $Y_{n+1}$ lies inside the interval $\widehat{C}_{n+1}$. Under exchangeability, $R_{n+1}$ is equally likely to land in any of the $n+1$ rank positions, giving:
+
+$$\Pr(\text{coverage}) = \Pr\bigl(Y_{n+1} \in \widehat{C}_{n+1}\bigr) = \Pr\bigl(R_{n+1} \le \hat{q}\bigr) \ge \frac{k}{n+1} \ge 1 - \alpha$$
+
+where $n$ is the size of the calibration set and $k = \lceil (1-\alpha)(n+1) \rceil$.
