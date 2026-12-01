@@ -4,12 +4,10 @@ layout: default
 <main class="post-shell">
   <a class="back-link" href="{{ '/' | relative_url }}">← All writing</a>
   <header class="post-header">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> Bayesian linear regression</p>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> {{ page.category | default: "Bayesian linear regression" }}</p>
     <h1>{{ page.title | escape }}</h1>
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      <span class="meta-divider"></span>
-      <span>Post 01</span>
     </div>
   </header>
   <article class="post-content" id="article">

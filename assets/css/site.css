@@ -54,6 +54,7 @@ a { color: inherit; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .section-count { color: #a2aaa2; font-family: var(--mono); font-size: 11px; }
 .post-card { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); overflow: hidden; background: var(--white); border: 1px solid var(--line); }
+.post-card--text-only { grid-template-columns: 1fr; }
 .post-card-image { display: block; min-height: 280px; overflow: hidden; background: #edece6; }
 .post-card-image img { width: 100%; height: 100%; min-height: 280px; display: block; object-fit: cover; object-position: center; }
 .post-card-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 34px 38px; }

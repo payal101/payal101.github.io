@@ -1,5 +1,10 @@
-
-
+---
+layout: post
+title: "Bayesian Linear Regression"
+date: 2026-11-28
+permalink: /bayesian-linear-regression/
+category: "Bayesian linear regression"
+---
 
 You want to build a machine learning model to predict house prices.
 Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it to predict the price of a 5,000 sqft house.
