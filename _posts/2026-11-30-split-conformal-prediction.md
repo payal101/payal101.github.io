@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Regression and Conformal Prediction"
-date: 2026-12-01
+date: 2026-11-30
 permalink: /regression-conformal-prediction/
 ---
 
