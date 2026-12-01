@@ -14,7 +14,11 @@ Test data is for evaluation.
 You train your predictor $\hat{f}$ only on the training data set.
 For conformal prediction, you use the calibration data set $(X_1, Y_1), \dots, (X_n, Y_n)$ (which the predictor has not seen during training), and the predictor is supposed to predict for a new point $X_{n+1}$.
 
-Each calibration prediction has a residual $R_i = |Y_i - \hat{f}(X_i)|$.
+Each calibration prediction has a residual:
+
+$$
+R_i = \left|Y_i - \hat{f}(X_i)\right|.
+$$
 
 The $R_i$'s are arranged in ascending order by rank: $R_{(1)} \le R_{(2)} \le \dots \le R_{(n)}$.
 
