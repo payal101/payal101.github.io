@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Regression and Conformal Prediction"
+title: "Split Conformal Prediction"
 date: 2026-12-01
-permalink: /regression-conformal-prediction/
+permalink: /split-conformal-prediction/
 category: "Conformal prediction"
 ---
 
@@ -48,3 +48,4 @@ $$
 $$
 
 where $n$ is the size of the calibration set.
+
