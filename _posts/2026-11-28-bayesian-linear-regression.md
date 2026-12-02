@@ -78,7 +78,7 @@ Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$ gives the isotropic
 
 </details>
 
-### [Implementing Bayesian Linear Regression](/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
+### [Implementing Bayesian Linear Regression](https://github.com/payal101/payal101.github.io/blob/main/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
 
 Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
 A python notebook implemented, with a deliberate epistemic uncertainty.
