@@ -159,4 +159,3 @@ A motivation of a machine learning model is to provide reliable results.
 
 Bayesian Liner regressgion holds strong assumptions about the prior i.e it is Homoscedastic Gaussian Noise
 
-first blog on bayesian linear regressin
