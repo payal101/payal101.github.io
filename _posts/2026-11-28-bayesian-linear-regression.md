@@ -1,25 +1,16 @@
 ---
 layout: post
-title: "Bayesian Linear Regression"
+title: "Why Epistemic Uncertainty Breaks Bayesian Linear Regression"
 date: 2026-11-28
 permalink: /bayesian-linear-regression/
 category: "Bayesian linear regression"
 ---
 
-You want to build a machine learning model to predict house prices.
-Train a model on house prices from 1980–2020 for 1,500 sqft houses and ask it to predict the price of a 5,000 sqft house.
-An ordinary least squares model may produce an unreliable prediction because the training data provides little information about this region of the input space.
+Epistemic uncertainty means uncertainty regarding the model and its parameters, lack of knowledge. Can I refer it as improper training data sets which do not accurately mimic the real-scenarios?
 
+Aleatoric uncertainty is inherent randomness,an example of a roll of dice was given,where in spite of knowing the variables theoretically you can predict.But in real life one can never predict the outcome of a dice roll.
 
-We want our predictions to quantify the epistemic uncertainty when training data is sparse and aleatoric uncertainty.
-To make predictions that reflect what a model actually knows, we have to separate two distinct sources of uncertainty:
-
-- **Epistemic uncertainty** is uncertainty about the model and its parameters due to a lack of knowledge—such as sparse training data, unobserved regions of the input space, or uncertainty over the true functional form. Because it stems from missing information, epistemic uncertainty is *reducible*: collecting more observations in sparse regions shrinks it.
-- **Aleatoric uncertainty** is inherent randomness in the data-generating process. Think of rolling a die: even if classical mechanics governs the trajectory in principle, unmeasured micro-variations in the throw act as irreducible observation noise. Collecting thousands of rolls characterizes the distribution, but never lets you predict the outcome of the next roll.
-
-
-
-The first step towards UQ can be by creating intervals , confidence intervals are range of plausible parameters of the model while predictive intervals (Bayesian) give a range of predicted values for a given input.
+It could be epistemic if I can gather more knowledge about the variables but in true sense it is irreducible.
 
 With a Gaussian likelihood $p(\mathbf{t}\mid\mathbf{w}) = \mathcal{N}(\mathbf{t}; \Phi\mathbf{w}, \beta^{-1}I)$ (where $\beta = 1/\sigma^2$ is noise precision) and a zero-mean isotropic Gaussian prior $p(\mathbf{w}) = \mathcal{N}(\mathbf{w}; \mathbf{0}, \alpha^{-1}I)$ (where $\alpha$ is prior precision), Bayes' rule gives a Gaussian posterior $p(\mathbf{w}\mid\mathbf{t}) = \mathcal{N}(\mathbf{w}; \mathbf{m}_N, S_N)$:
 
@@ -78,13 +69,16 @@ Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$ gives the isotropic
 
 </details>
 
+
 ### [Implementing Bayesian Linear Regression](https://github.com/payal101/payal101.github.io/blob/main/assets/code/epistemic_gap_bayesian_linear_regression.ipynb)
 
-Setting $\mathbf{m}_0 = \mathbf{0}$ and $S_0 = \alpha^{-1}I$:
 A python notebook implemented, with a deliberate epistemic uncertainty.
+
 What if the model never sees selected data points.How is the guarantee achieved on a fresh test data on which it is not trained?
 
-Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known. But real world data sets do not have a pre-defined distribution. We would like to create predictive intervals i.e a range of possible outputs when the distribution is not known.
+Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known.
+
+But real, world data sets do not have a pre-defined distribution. Quantifying the unknown makes it a bigger task to have a threshold for our model to make mistakes.
 
 ```python
 def fit_blr(Phi, y, alpha=1.0, beta=None):
@@ -133,16 +127,16 @@ print('Posterior mean weights:', posterior_mean)
 In Figure 2, our OLS baseline uses a constant residual half-width ($\hat{y}(x_*) \pm 1.645\hat{\sigma} \approx \pm 0.55$), which ignores parameter estimation error and keeps the band flat across the unobserved gap. Even if we use the full classical frequentist prediction interval for linear regression:
 
 
-$$
+$
 \hat{y}(x_{\ast}) \pm t_{1-\alpha/2,\, N-M} \cdot \hat{\sigma}\sqrt{1 + \boldsymbol{\phi}(x_{\ast})^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_{\ast})}
-$$
+$
 
 which does widen away from training data through the leverage term 
 
 
-$$
+$
 \boldsymbol{\phi}(x_*)^\top(\Phi^\top\Phi)^{-1}\boldsymbol{\phi}(x_*)
-$$
+$
 
 both frequentist regression intervals and Bayesian predictive intervals still rely on strong parametric assumptions. Specifically, both assume that the true function lies within our chosen degree-5 polynomial space and that observation noise is homoscedastic and Gaussian. When real-world data violates those assumptions or shifts inside an unseen region, neither interval carries a distribution-free guarantee of covering fresh test observations.
 
@@ -152,3 +146,17 @@ Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael
 If a model suited for medical applications produce a set of images where in one of the true or probable images are not included in its output or it skipped the true predicted value, it could be named as risky.
 
 To control this or set a threshold level for allowed mistakes, “RCPS” and conformal prediction is a step to resolve this which loosen the assumption for the distribution to exchangeability only.
+
+Calibrating whether your model’s predictions are accurate
+
+Comparing Bayesian Linear Regression and OLS.
+
+In unseen data points Bayesian Linear regression gives a conservative approach i.e the intervals are inflated.
+
+A stronger assumption of the prior data for neat predictive intervals.
+
+A motivation of a machine learning model is to provide reliable results.
+
+Bayesian Liner regressgion holds strong assumptions about the prior i.e it is Homoscedastic Gaussian Noise
+
+first blog on bayesian linear regressin
