@@ -76,9 +76,17 @@ A python notebook implemented, with a deliberate epistemic uncertainty.
 
 What if the model never sees selected data points.How is the guarantee achieved on a fresh test data on which it is not trained?
 
-Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known.
+If a model suited for medical applications produce a set of images where in one of the true or probable images are not included in its output or it skipped the true predicted value, it could be named as risky.
 
-But real, world data sets do not have a pre-defined distribution. Quantifying the unknown makes it a bigger task to have a threshold for our model to make mistakes.
+Imagine a world where in the model “malicously” or accidentally hid its output on the query we asked for.
+
+To control this or set a tolerance level “RCPS” or conformal prediction is a step to resolve this.
+
+The first step towards UQ can be by creating intervals , confidence intervals are range of plausible parameters of the model while predictive intervals (Bayesian) give a range of predicted values for a given input.
+
+Frequentist approach gives ols and mle both give point estimates while bayesian approach gies 
+
+The reason why Bayesian linear regression does well on quantifying this uncertainty when the distribution is known i.e the prior distribution is known. But real world data sets do not have a pre-defined distribution. We would like to create predictive intervals i.e a range of possible outputs when the distribution is not known.
 
 ```python
 def fit_blr(Phi, y, alpha=1.0, beta=None):
@@ -140,22 +148,13 @@ $
 
 both frequentist regression intervals and Bayesian predictive intervals still rely on strong parametric assumptions. Specifically, both assume that the true function lies within our chosen degree-5 polynomial space and that observation noise is homoscedastic and Gaussian. When real-world data violates those assumptions or shifts inside an unseen region, neither interval carries a distribution-free guarantee of covering fresh test observations.
 
-Anastasios N. Angelopoulos (alongside Stephen Bates, Jitendra Malik, and Michael I. Jordan) for Learn then Test / Risk-Controlling Prediction Sets (RCPS, Bates et al., JACM 2021) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
+Such is the case with the work by Anastanious. (Distribution Free Risk Prediction Sets) wherein it proposes a system where the summary statistics of a distribution are not known and yet we would like to have a control over the prediction sets .
 
+Frequentist approaches have tools such as Z-test and T-Tests which give a constant interval irrespective of the output. While Bayesian Approach gives a conservative i.e inflated prediction sets .
 
-If a model suited for medical applications produce a set of images where in one of the true or probable images are not included in its output or it skipped the true predicted value, it could be named as risky.
+Both ways of thinking run into the problem of underfitting or overfitting.
 
-To control this or set a threshold level for allowed mistakes, “RCPS” and conformal prediction is a step to resolve this which loosen the assumption for the distribution to exchangeability only.
+Instead we want a flexible approach where in it gives a conditional coverage for your data points it has tested.
 
-Calibrating whether your model’s predictions are accurate
-
-Comparing Bayesian Linear Regression and OLS.
-
-In unseen data points Bayesian Linear regression gives a conservative approach i.e the intervals are inflated.
-
-A stronger assumption of the prior data for neat predictive intervals.
-
-A motivation of a machine learning model is to provide reliable results.
-
-Bayesian Liner regressgion holds strong assumptions about the prior i.e it is Homoscedastic Gaussian Noise
+Ordinary least squares fails to give reliable intervals when the  assumptions is OOD .
 
