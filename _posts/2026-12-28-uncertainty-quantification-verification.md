@@ -48,7 +48,11 @@ Hence for me it was quite hard for me to digest bayesian thinking.  
 
 Why UQ needs verification.
 
-Pr(|p̂ − p| ≥ ε) ≤ 2 exp(−2nε²) 
+
+$$
+\Pr(|\hat p-p|\geq\varepsilon)\leq 2\exp(-2n\varepsilon^2)
+$$
+
 
 
 
@@ -58,11 +62,15 @@ Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a c
 
 During my internship at TIFR Mumbai we constructed this machine / algorithm
 
-Your model gives a  predictive interval for your input x.
+Your model gives a  predictive interval for your input $$x$$.
 
- I (x) = [L(x), U(x)] with the goal of  p = Pr(Y ∈ I(X)) ≥ 1 − α. 
+
+$$
+I(x)=[L(x),U(x)], \qquad p=\Pr(Y\in I(X))\geq 1-\alpha.
+$$
+
  
-Our p is unknown hence we use alpha as the replacement.
+Our $$p$$ is unknown hence we use $$\alpha$$ as the replacement.
 
 Hence your model should have the correct confidence interval i.e holding the true value 90 percent of the time.
 
@@ -70,51 +78,77 @@ Let’s suppose you play a game, if you answer correctly then you have +1  and 
 
 This is our indicator function.
 
-Zᵢ = 1{Yᵢ ∈ I(Xᵢ)} (1 if Yᵢ ∈ I(Xᵢ), 0 if Yᵢ ∉ I(Xᵢ)) 
 
-The empirical probability of coverage is   p̂.
+$$
+Z_i=\mathbf{1}\{Y_i\in I(X_i)\}
+$$
 
-This system is Bernoulli in nature. Therefore,the true expectation of  p hat is p itself.
+(1 if $$Y_i\in I(X_i)$$, 0 if $$Y_i\notin I(X_i)$$)
 
-p̂ = (1/n) ∑ᵢ₌₁ⁿ Zᵢ with E[p̂] = p 
 
-The probability that the absolute difference between p hat and p can is bounded by the chernoff bound
+The empirical probability of coverage is   $$\hat p$$.
+
+This system is Bernoulli in nature. Therefore,the true expectation of  $$\hat p$$ is $$p$$ itself.
+
+
+$$
+\hat p=\frac{1}{n}\sum_{i=1}^{n}Z_i,\qquad \mathbb{E}[\hat p]=p.
+$$
+
+
+The probability that the absolute difference between $$\hat p$$ and $$p$$ can is bounded by the chernoff bound
 
 Note:
 
-Since p is unknown to us we rely, on 1-alpha as the upper bound which is the lower bound of p.
+Since $$p$$ is unknown to us we rely, on $$1-\alpha$$ as the upper bound which is the lower bound of $$p$$.
 
-1-delta is the confidence parameter set on your testing machine.That is how right our testing machine is actually correct.  It is giving us the guarantee over the fact that our true value p will be greater than equal to 1-alpha.
+$$1-\delta$$ is the confidence parameter set on your testing machine.That is how right our testing machine is actually correct.  It is giving us the guarantee over the fact that our true value $$p$$ will be greater than equal to $$1-\alpha$$.
 
 
 
-1 − δ: p ≥ 1 − α 
 
-Delta is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of p hat.
+$$
+\Pr\left(p\geq \hat p-\varepsilon\right)\geq 1-\delta \quad \text{for the confidence bound}; \qquad p\geq 1-\alpha \text{ is the target}.
+$$
 
-Here , it means that with delta =0.05 i.e 95 percent confidence the difference between your empirical probability and true value should not exceed by the hoeffding  term.
+
+Delta is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of $$\hat p$$.
+
+Here , it means that with $$\delta=0.05$$ i.e 95 percent confidence the difference between your empirical probability and true value should not exceed by the hoeffding  term.
 
 That is one can be 95 percent sure the our estimate wont cross the true value by a certain value.
 
-1 − δ: |p̂ − p| ≤ √(log(2/δ) / 2n)  
 
-$
+$$
+\Pr\left(|\hat p-p|\leq\sqrt{\frac{\log(2/\delta)}{2n}}\right)\geq 1-\delta.
+$$
+
+
+$$
 \hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha
-$
+$$
 
-Since p is unknown we use its lower bound in place of it. Which acts as an upper bound for p hat.
+Since $$p$$ is unknown we use its lower bound in place of it. Which acts as an upper bound for $$\hat p$$.
 
-p ≥ p̂ − √(log(2/δ) / 2n) >=1-alpha
 
-.Alpha is the allowed miss-rate for your  model to give wrong prediction sets. and epsilon controls the gap  between your empirical and true value.
+$$
+p\geq \hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha \quad \text{(when the test passes, with confidence }1-\delta\text{)}.
+$$
 
-Epsilon is the hoeffindg bound. (sqrt log term)
 
-ε = √(log(2/δ) / 2n) 
+.Alpha is the allowed miss-rate for your  model to give wrong prediction sets. and $$\varepsilon$$ controls the gap  between your empirical and true value.
 
-This testing machine checks whether p̂ − ε ≥ 1 − α. If p̂ − ε < 1 − α, your model may have just gotten lucky on the test sample. If p̂ − ε ≥ 1 − α, then with confidence at least 1 − δ, you can conclude that the true coverage satisfies p ≥ 1 − α. 
+Epsilon is the hoeffindg bound.
 
-P is the true achieved probability by p of every model, it can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
+
+$$
+\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
+$$
+
+
+This testing machine checks whether $$\hat p-\varepsilon\geq 1-\alpha$$. If $$\hat p-\varepsilon<1-\alpha$$, your model may have just gotten lucky on the test sample. If $$\hat p-\varepsilon\geq 1-\alpha$$, then with confidence at least $$1-\delta$$, you can conclude that the true coverage satisfies $$p\geq 1-\alpha$$. 
+
+$$p$$ is the true achieved probability by $$p$$ of every model, it can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
 
 
 
@@ -123,25 +157,28 @@ P is the true achieved probability by p of every model, it can be different for 
 
 When I first got introduced to this model , I got extremely confused sensing something fishy.This term
 
-=(2/)2n 
+$
+\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
+$$
 
-The more you increase the number of samples the smaller the value of epsilon and hence closer you are to p.
+
+The more you increase the number of samples the smaller the value of $$\varepsilon$$ and hence closer you are to $$p$$.
 
 Which makes sense, since machine learning is under the philosophy on how models learn better as they learn more and more number of samples.
 
-P̂ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
+$$\hat p$$ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
 You test on whether these predictions are reliable.
 
 Now , you construct epsilion
-$
+$$
 \varepsilon=\sqrt{\frac{\log(2/0.05)}{2(20)}}=\sqrt{\frac{\log(40)}{40}}\approx 0.304
-$
+$$
 
-Use the testing machine p̂-epsilon= 
-$
+Use the testing machine $\hat p-\varepsilon=$
+$$
 \hat p-\varepsilon=0.95-0.304=0.646
-$
-Which is very less than our desired confidence score of 1-alpha 
-$
+$$
+Which is very less than our desired confidence score of $$1-\alpha$$ 
+$$
 0.646<0.90.
-$
+$$
