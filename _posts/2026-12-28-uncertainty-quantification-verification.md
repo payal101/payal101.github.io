@@ -124,7 +124,7 @@ $$
 $$
 
 
-Delta is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of $$\hat p$$.
+$\delta$ is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of $$\hat p$$.
 
 Here , it means that with $$\delta=0.05$$ i.e 95 percent confidence the difference between your empirical probability and true value should not exceed by the hoeffding  term.
 
@@ -148,7 +148,7 @@ p\geq \hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha \quad \text{(when the
 $$
 
 
-.Alpha is the allowed miss-rate for your  model to give wrong prediction sets. and $$\varepsilon$$ controls the gap  between your empirical and true value.
+.$\alpha$ is the allowed miss-rate for your  model to give wrong prediction sets. and $$\varepsilon$$ controls the gap  between your empirical and true value.
 
 Epsilon is the hoeffindg bound.
 
