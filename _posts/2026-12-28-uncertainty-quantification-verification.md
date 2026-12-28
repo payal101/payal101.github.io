@@ -14,9 +14,7 @@ Epistemic uncertainty is when you lack data and your model mis-reads or provides
 
 While aleatoric uncertainty you do not have control over, very analogous to laws of nature.
 
-Bayesian framework is useful to give every point prediction the model spits out with a given range.
-
-Which you can rely on.
+Bayesian framework is useful to give every point prediction the model spits out with a given range. which you would like to rely on.
 
 This can be given in two ways you allow the model to make mistakes in a particular interval/threshold or the model gives its most likely predictions in descending order of elements in a set, which is what conformal prediction does.
 
@@ -49,16 +47,20 @@ Hence for me it was quite hard for me to digest bayesian thinking.  
 Why UQ needs verification.
 
 
+
+
+
+## Building the verification machine
+
+
+Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give tight upper bounds to the prediction.
+
 $$
 \Pr(|\hat p-p|\geq\varepsilon)\leq 2\exp(-2n\varepsilon^2)
 $$
 
 
 
-
-Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give tight upper bounds to the prediction.
-
-## Building the verification machine
 
 - **$$1-\delta$$** — Confidence level of your testing machine.
 - **$$1-\alpha$$** — Desired coverage of your model’s prediction intervals.
