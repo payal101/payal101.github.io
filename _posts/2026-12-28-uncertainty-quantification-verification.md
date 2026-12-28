@@ -6,105 +6,164 @@ permalink: /uncertainty-quantification-verification/
 category: "Uncertainty quantification"
 ---
 
-Uncertainty quantification can use Bayesian thinking to represent both epistemic and aleatoric uncertainty.
+Uncertainty quantification can be based on Bayesian thinking, which tangibly represents both the epistemic and aleatoric uncertainty.
 
-Epistemic uncertainty comes from limited knowledge about the model or its parameters. More informative data can reduce it. Aleatoric uncertainty is the randomness remaining in an outcome given the information available.
+Epistemic uncertainty is when you lack data and your model mis-reads or provides “wrong” readings due to less data which can be controlled over.
 
-The Bayesian framework can give a predictive interval for each input. How do we verify that the interval covers the true outcome often enough on fresh data?
+While aleatoric uncertainty you do not have control over, very analogous to laws of nature.
 
-Consider the post-mortem salmon fMRI experiment by Bennett and colleagues. An analysis without correction for multiple comparisons found apparently active voxels in a dead salmon's brain. The result disappeared after correction. It is an example of why statistical inference needs a way to control false positives. [Bennett et al.](https://www.sciencedirect.com/science/article/abs/pii/S1053811909712029)
+Bayesian framework is useful to give every point prediction the model spits out with a given range.
 
-If similar mistakes occur in medical AI, the consequences can be serious.
+Which you can rely on.
 
-## Prediction intervals and confidence intervals
+This can be given in two ways. You allow the model a particular miss rate for its intervals, or construct a set of predictions calibrated to a target coverage level, as conformal prediction can do under exchangeability.
 
-A confidence interval describes uncertainty about a population parameter. A prediction interval describes a range for a future outcome. Bayesian credible intervals describe posterior uncertainty about a parameter, and Bayesian predictive intervals describe uncertainty about a future observation.
+Despite all of this,you need reliable guarantees.
 
-Frequentist methods can also construct confidence and prediction intervals under appropriate assumptions. A Bayesian predictive interval depends on the prior and likelihood. Neither approach automatically guarantees coverage when its assumptions fail.
+. Consider this 2009 Bennett, C. M., Wolford, G. L., & Miller, M. B. (2009) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
 
-Confidence sequences give intervals that cover a fixed parameter simultaneously over time with a specified probability. They need not be nested. Related work on post-selection inference studies how selection affects confidence intervals. [Xu, Wang and Ramdas (2024)](https://doi.org/10.1214/24-ejs2253)
+It reported that the brain had active regions, though the fish was unalive.
 
-Controlling the size of prediction sets is also important. A set containing every possible outcome has perfect coverage but may be useless.
+This is an example of why statistical inference needs a “bar” to make mistakes.
 
-## Verifying coverage
+If only such mistakes are reported in hospitals or medical AI this can be very disturbing.
 
-During my internship at TIFR Mumbai, we constructed a testing approach for prediction intervals. Here is the idea.
 
-Let the model give an interval for an input $$x$$.
 
-$$
-I(x) = [L(x), U(x)].
-$$
+In most academic institutions or most of undergraduate courses do not introduce bayesian thinking enough , I think the major reason is that it is too abstract
 
-Fix the interval rule before testing. Suppose the test set contains $$n$$ independent, identically distributed pairs $$(X_i,Y_i)$$ from the population of interest, held out from model training and interval selection.
+While the frequentist thinking is useful due its simplified nature of creating confidence intervals using Z-tests , T-Tests or even the Chi-Squared Tests
 
-Define the true coverage probability and the indicator of coverage as
+Such plug in models do not give or quantify the noise you would like to see.
 
-$$
-p = \Pr\{Y \in I(X)\}, \qquad Z_i = \mathbf{1}\{Y_i \in I(X_i)\}.
-$$
+Speaking of confidence intervals I learnt even stronger demands or concepts such as confidence sequences  Xu, Z., Wang, R., & Ramdas, A. (2024). Post-selection inference for e-value based confidence intervals. Electronic Journal of Statistics, 18. [https://doi.org/10.1214/24-ejs2253](https://doi.org/10.1214/24-ejs2253) .You would like your model to be so good that it gives out a stream of confidence intervals and you want your true value to be present in all of them with a given confidence level. Confidence sequences do not have to be nested. 
 
-Each $$Z_i$$ is Bernoulli with mean $$p$$. The empirical coverage is
+Controlling the size of such confidence intervals is also equally important.
 
-$$
-\hat p = \frac{1}{n}\sum_{i=1}^{n} Z_i, \qquad \mathbb{E}[\hat p] = p.
-$$
+You would not want your set size to be the Universe (U) just to report the model to be correct.
 
-If the allowed miss rate is $$\alpha = 0.1$$, the target is
+Hence for me it was quite hard for me to digest bayesian thinking.  
+
+For independent Bernoulli observations with mean $$p$$, the Chernoff-Hoeffding bound is
 
 $$
-p \geq 1-\alpha = 0.9.
-$$
+\Pr(|\hat p-p|\geq\varepsilon)\leq 2\exp(-2n\varepsilon^2).
+$$ 
 
-This is coverage averaged over new examples from the population. It does not guarantee 90% coverage at every individual input.
 
-## The Hoeffding bound
 
-The two-sided Hoeffding inequality gives
+Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give upper bounds on the probability of a deviation.
 
-$$
-\Pr\left(|\hat p-p| \geq \varepsilon\right)
-\leq 2\exp(-2n\varepsilon^2).
-$$
+During my internship at TIFR Mumbai we constructed this machine / algorithm
 
-Choose a confidence error level $$\delta \in (0,1)$$ and set
+Your model gives a  predictive interval for your input x.
 
 $$
-\varepsilon = \sqrt{\frac{\log(2/\delta)}{2n}}.
+I(x)=[L(x),U(x)].
 $$
 
-Then
+Fix this interval rule before testing. Use a fixed number $n$ of independent, identically distributed test examples from the population of interest, held out from training and interval selection. Choose $0<\delta<1$ before testing. 
+
+Now, this should hold with a given coverage target $$1-\alpha$$. Here $$\alpha=0.1$$.
 
 $$
-\Pr\left(|\hat p-p| \leq \varepsilon\right) \geq 1-\delta.
-$$
+p=\Pr(Y\in I(X))\geq 1-\alpha=0.9.
+$$ 
 
-For example, $$\delta=0.05$$ gives a confidence level of at least 95% over repeated independent test samples. The bound is conservative and can be wider than other valid bounds.
 
-A lower confidence bound for $$p$$ is
 
-$$
-p_{\mathrm{lower}} = \max\{0,\hat p-\varepsilon\}.
-$$
+Hence your model should have a prediction interval holding the true value at least 90 percent of the time across new examples.
 
-The testing rule certifies the target coverage when
+Let’s suppose you play a game, if you answer correctly then you have +1  and 0 if wrong.
+
+This is our indicator function.
 
 $$
-\hat p-\varepsilon \geq 1-\alpha.
+Z_i=\mathbf{1}\{Y_i\in I(X_i)\}
 $$
 
-If the rule does not pass, the test has not established the target coverage. If it passes, the probability of falsely certifying a fixed rule whose true coverage is below the target is at most $$\delta$$, over repeated test samples.
+(1 if $$Y_i\in I(X_i)$$, 0 if $$Y_i\notin I(X_i)$$) 
 
-For example, with $$n=1000$$, $$\delta=0.05$$, and $$\hat p=0.95$$, we get $$\varepsilon \approx 0.043$$ and a lower bound of approximately $$0.907$$. This passes a target of $$0.9$$.
+The empirical probability of coverage is  p ^. 
 
-Here $$\alpha$$ is the allowed miss rate, $$\delta$$ controls the probability of an erroneous confidence statement, and $$\varepsilon$$ is the bound on the estimation error.
+Each $Z_i$ is Bernoulli with mean $p$. Therefore, the expectation of p hat is p itself.
 
-If we use the same test data to choose among many interval rules, the single-rule guarantee no longer applies directly. We can use a fresh test set or a valid simultaneous correction. Distribution shift can also invalidate the guarantee.
+$$
+\hat p=\frac{1}{n}\sum_{i=1}^{n}Z_i,\qquad \mathbb E[\hat p]=p.
+$$ 
 
-## Risk control and conformal prediction
 
-[Risk-controlling prediction sets](https://arxiv.org/abs/2101.02703) use held-out data to control expected loss at a chosen level under stated assumptions. [Learn then Test](https://arxiv.org/abs/2110.01052) treats calibration as a multiple-testing problem.
 
-Conformal prediction can construct prediction sets with marginal coverage under exchangeability. Its usual guarantee averages over calibration data and a new example. It does not generally promise coverage conditional on every input or the same high-confidence statement about a fixed rule's true coverage used above.
+The probability that the absolute difference between p hat and p exceeds a given value is bounded by the Chernoff-Hoeffding bound.
 
-The more independent test samples we have, the smaller $$\varepsilon$$ becomes. That makes our estimate of coverage more precise. It does not by itself make the model's predictions better.
+$$
+\Pr(|\hat p-p|\geq\varepsilon)\leq 2e^{-2n\varepsilon^2}.
+$$
+
+Set
+
+$$
+\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
+$$ 
+
+Note:
+
+Since p is unknown to us we use $$1-\alpha$$ as the target lower bound for $$p$$.
+
+1-delta is the confidence parameter set on your testing machine.That is how right our testing machine is actually correct.  It gives us a way to test whether our true value $$p$$ is greater than or equal to $$1-\alpha$$.
+
+
+
+$$
+\Pr(|\hat p-p|\leq\varepsilon)\geq 1-\delta.
+$$ 
+
+Delta is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of p hat.
+
+Here , it means that with delta =0.05 i.e 95 percent confidence the difference between your empirical probability and true value should not exceed by the hoeffding  term.
+
+That is one can be 95 percent sure the our estimate wont cross the true value by a certain value.
+
+$$
+\Pr\left(|\hat p-p|\leq\sqrt{\frac{\log(2/\delta)}{2n}}\right)\geq 1-\delta.
+$$  
+
+$$
+\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha.
+$$
+
+Since p is unknown we use its lower bound in place of it. It acts as a lower confidence bound for $$p$$.
+
+$$
+p\geq\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}
+$$
+
+with confidence at least $$1-\delta$$. We pass the test if the right-hand side is at least $$1-\alpha$$.
+
+.Alpha is the allowed miss-rate for your  model to give wrong prediction sets. and epsilon controls the gap  between your empirical and true value.
+
+Epsilon is the hoeffindg bound. (sqrt log term)
+
+$$
+\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
+$$ 
+
+This testing machine checks whether p̂ − ε ≥ 1 − α. If p̂ − ε < 1 − α, your model may have just gotten lucky on the test sample. If p̂ − ε ≥ 1 − α, then the test certifies $$p\geq 1-\alpha$$. For a fixed rule below the target, the probability of false certification is at most $$\delta$$ over repeated test samples. Testing many rules on the same data needs a correction or a fresh test set. 
+
+$p$ is the true coverage probability of each model. It can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
+
+
+
+
+There is no scam.When I first got introduced to this model , I got extremely confused sensing something fishy.This term
+
+$$
+\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
+$$ 
+
+The more you increase the number of samples the smaller the value of epsilon and hence the more precisely you estimate $$p$$, under the independent sampling assumption.
+
+Which makes sense, since machine learning is under the philosophy on how models learn better as they learn more and more number of samples.
+
+
+  
