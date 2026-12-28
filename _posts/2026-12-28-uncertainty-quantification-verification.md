@@ -6,7 +6,7 @@ permalink: /uncertainty-quantification-verification/
 category: "Uncertainty quantification"
 ---
 
-Uncertainty quantification can be based on Bayesian thinking, which tangibly represents both the epistemic and aleatoric uncertainty.
+Uncertainty quantification is primarily based on Bayesian thinking, which tangibly represents both the epistemic and aleatoric uncertainty.
 
 Epistemic uncertainty is when you lack data and your model mis-reads or provides “wrong” readings due to less data which can be controlled over.
 
@@ -16,7 +16,7 @@ Bayesian framework is useful to give every point prediction the model spits out 
 
 Which you can rely on.
 
-This can be given in two ways. You allow the model a particular miss rate for its intervals, or construct a set of predictions calibrated to a target coverage level, as conformal prediction can do under exchangeability.
+This can be given in two ways you allow the model to make mistakes in a particular interval/threshold or the model gives its most likely predictions in descending order of elements in a set, which is what conformal prediction does.
 
 Despite all of this,you need reliable guarantees.
 
@@ -36,7 +36,7 @@ While the frequentist thinking is useful due its simplified nature of creating c
 
 Such plug in models do not give or quantify the noise you would like to see.
 
-Speaking of confidence intervals I learnt even stronger demands or concepts such as confidence sequences  Xu, Z., Wang, R., & Ramdas, A. (2024). Post-selection inference for e-value based confidence intervals. Electronic Journal of Statistics, 18. [https://doi.org/10.1214/24-ejs2253](https://doi.org/10.1214/24-ejs2253) .You would like your model to be so good that it gives out a stream of confidence intervals and you want your true value to be present in all of them with a given confidence level. Confidence sequences do not have to be nested. 
+Speaking of confidence intervals I learnt even stronger demands or concepts such as confidence sequences  Xu, Z., Wang, R., & Ramdas, A. (2024). Post-selection inference for e-value based confidence intervals. Electronic Journal of Statistics, 18. [https://doi.org/10.1214/24-ejs2253](https://doi.org/10.1214/24-ejs2253) .You would like your model to be so good that it gives out a stream of confidence intervals in a descending manner and you want your true value to be present in each of them. 
 
 Controlling the size of such confidence intervals is also equally important.
 
@@ -44,79 +44,51 @@ You would not want your set size to be the Universe (U) just to report the model
 
 Hence for me it was quite hard for me to digest bayesian thinking.  
 
-For independent Bernoulli observations with mean $$p$$, the Chernoff-Hoeffding bound is
-
-$$
-\Pr(|\hat p-p|\geq\varepsilon)\leq 2\exp(-2n\varepsilon^2).
-$$ 
+Pr(|p̂ − p| ≥ ε) ≤ 2 exp(−2nε²) 
 
 
 
-Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give upper bounds on the probability of a deviation.
+Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give tight upper bounds to the prediction.
 
 During my internship at TIFR Mumbai we constructed this machine / algorithm
 
 Your model gives a  predictive interval for your input x.
 
-$$
-I(x)=[L(x),U(x)].
-$$
+I(x) = [L(x), U(x)] 
 
-Fix this interval rule before testing. Use a fixed number $n$ of independent, identically distributed test examples from the population of interest, held out from training and interval selection. Choose $0<\delta<1$ before testing. 
-
-Now, this should hold with a given coverage target $$1-\alpha$$. Here $$\alpha=0.1$$.
-
-$$
-p=\Pr(Y\in I(X))\geq 1-\alpha=0.9.
-$$ 
+Now, this should hold with a given “1-alpha” confidence here alpha is 0.1.p ≥ 1 − α 
 
 
 
-Hence your model should have a prediction interval holding the true value at least 90 percent of the time across new examples.
+Hence your model should have the correct confidence interval i.e holding the true value with 90 percent of the time.
 
 Let’s suppose you play a game, if you answer correctly then you have +1  and 0 if wrong.
 
 This is our indicator function.
 
-$$
-Z_i=\mathbf{1}\{Y_i\in I(X_i)\}
-$$
-
-(1 if $$Y_i\in I(X_i)$$, 0 if $$Y_i\notin I(X_i)$$) 
+Zᵢ = 1{Yᵢ ∈ I(Xᵢ)} (1 if Yᵢ ∈ I(Xᵢ), 0 if Yᵢ ∉ I(Xᵢ)) 
 
 The empirical probability of coverage is  p ^. 
 
-Each $Z_i$ is Bernoulli with mean $p$. Therefore, the expectation of p hat is p itself.
+This system is Bernoulli in nature. Therefore,the true expectation of  p hat is p itself.
 
-$$
-\hat p=\frac{1}{n}\sum_{i=1}^{n}Z_i,\qquad \mathbb E[\hat p]=p.
-$$ 
+p̂ = (1/n) ∑ᵢ₌₁ⁿ Zᵢ with E[p̂] = p 
 
 
 
-The probability that the absolute difference between p hat and p exceeds a given value is bounded by the Chernoff-Hoeffding bound.
+The probability that the absolute difference between p hat and p can is bounded by the chernoff bound
 
-$$
-\Pr(|\hat p-p|\geq\varepsilon)\leq 2e^{-2n\varepsilon^2}.
-$$
-
-Set
-
-$$
-\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
-$$ 
+|p̂ − p| ≤ √(log(2/δ) / 2n) 
 
 Note:
 
-Since p is unknown to us we use $$1-\alpha$$ as the target lower bound for $$p$$.
+Since p is unknown to us we rely, on 1-alpha as the upper bound which is the lower bound of p.
 
-1-delta is the confidence parameter set on your testing machine.That is how right our testing machine is actually correct.  It gives us a way to test whether our true value $$p$$ is greater than or equal to $$1-\alpha$$.
+1-delta is the confidence parameter set on your testing machine.That is how right our testing machine is actually correct.  It is giving us the guarantee over the fact that our true value p will be greater than equal to 1-alpha.
 
 
 
-$$
-\Pr(|\hat p-p|\leq\varepsilon)\geq 1-\delta.
-$$ 
+1 − δ: p ≥ 1 − α 
 
 Delta is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of p hat.
 
@@ -124,44 +96,34 @@ Here , it means that with delta =0.05 i.e 95 percent confidence the difference b
 
 That is one can be 95 percent sure the our estimate wont cross the true value by a certain value.
 
-$$
-\Pr\left(|\hat p-p|\leq\sqrt{\frac{\log(2/\delta)}{2n}}\right)\geq 1-\delta.
-$$  
+1 − δ: |p̂ − p| ≤ √(log(2/δ) / 2n)  
 
-$$
-\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha.
-$$
+```
+p̂ − √(log(2/δ) / 2n) ≥ 1 − α 
+```
 
-Since p is unknown we use its lower bound in place of it. It acts as a lower confidence bound for $$p$$.
+Since p is unknown we use its lower bound in place of it. Which acts as an upper bound for p hat.
 
-$$
-p\geq\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}
-$$
-
-with confidence at least $$1-\delta$$. We pass the test if the right-hand side is at least $$1-\alpha$$.
+p ≥ p̂ − √(log(2/δ) / 2n) >=1-alpha
 
 .Alpha is the allowed miss-rate for your  model to give wrong prediction sets. and epsilon controls the gap  between your empirical and true value.
 
 Epsilon is the hoeffindg bound. (sqrt log term)
 
-$$
-\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
-$$ 
+ε = √(log(2/δ) / 2n) 
 
-This testing machine checks whether p̂ − ε ≥ 1 − α. If p̂ − ε < 1 − α, your model may have just gotten lucky on the test sample. If p̂ − ε ≥ 1 − α, then the test certifies $$p\geq 1-\alpha$$. For a fixed rule below the target, the probability of false certification is at most $$\delta$$ over repeated test samples. Testing many rules on the same data needs a correction or a fresh test set. 
+This testing machine checks whether p̂ − ε ≥ 1 − α. If p̂ − ε < 1 − α, your model may have just gotten lucky on the test sample. If p̂ − ε ≥ 1 − α, then with confidence at least 1 − δ, you can conclude that the true coverage satisfies p ≥ 1 − α. 
 
-$p$ is the true coverage probability of each model. It can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
+P is the true achieved probability by p of every model, it can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
 
 
 
 
 There is no scam.When I first got introduced to this model , I got extremely confused sensing something fishy.This term
 
-$$
-\varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
-$$ 
+=(2/)2n 
 
-The more you increase the number of samples the smaller the value of epsilon and hence the more precisely you estimate $$p$$, under the independent sampling assumption.
+The more you increase the number of samples the smaller the value of epsilon and hence closer you are to p.
 
 Which makes sense, since machine learning is under the philosophy on how models learn better as they learn more and more number of samples.
 
