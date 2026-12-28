@@ -77,18 +77,6 @@ The empirical probability of coverage is   p̂.
 This system is Bernoulli in nature. Therefore,the true expectation of  p hat is p itself.
 
 p̂ = (1/n) ∑ᵢ₌₁ⁿ Zᵢ with E[p̂] = p 
-```
-P̂ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
-You test on whether these predictions are reliable.
-
-Now , you construct epsilion
-=(2/0.05)220=(40)400.304
-
-Use the testing machine p̂-epsilon= 
-p-=0.95-0.304=0.646
-Which is very less than our desired confidence score of 1-alpha 
-0.646<0.90.
-```
 
 The probability that the absolute difference between p hat and p can is bounded by the chernoff bound
 
@@ -110,9 +98,9 @@ That is one can be 95 percent sure the our estimate wont cross the true value by
 
 1 − δ: |p̂ − p| ≤ √(log(2/δ) / 2n)  
 
-```
-p̂ − √(log(2/δ) / 2n) ≥ 1 − α 
-```
+$
+\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha
+$
 
 Since p is unknown we use its lower bound in place of it. Which acts as an upper bound for p hat.
 
@@ -140,3 +128,20 @@ When I first got introduced to this model , I got extremely confused sensing som
 The more you increase the number of samples the smaller the value of epsilon and hence closer you are to p.
 
 Which makes sense, since machine learning is under the philosophy on how models learn better as they learn more and more number of samples.
+
+P̂ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
+You test on whether these predictions are reliable.
+
+Now , you construct epsilion
+$
+\varepsilon=\sqrt{\frac{\log(2/0.05)}{2(20)}}=\sqrt{\frac{\log(40)}{40}}\approx 0.304
+$
+
+Use the testing machine p̂-epsilon= 
+$
+\hat p-\varepsilon=0.95-0.304=0.646
+$
+Which is very less than our desired confidence score of 1-alpha 
+$
+0.646<0.90.
+$
