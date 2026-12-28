@@ -110,6 +110,10 @@ $$
 
 The probability that the absolute difference between $$\hat p$$ and $$p$$ can is bounded by the chernoff bound
 
+$$
+\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha
+$$
+
 Note:
 
 Since $$p$$ is unknown to us we rely, on $$1-\alpha$$ as the upper bound which is the lower bound of $$p$$.
@@ -136,9 +140,7 @@ $$
 $$
 
 
-$$
-\hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha
-$$
+
 
 Since $$p$$ is unknown we use its lower bound in place of it. Which acts as an upper bound for $$\hat p$$.
 
