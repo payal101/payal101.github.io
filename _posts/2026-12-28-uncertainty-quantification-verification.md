@@ -169,7 +169,7 @@ $$p$$ is the true achieved probability by $$p$$ of every model, it can be differ
 
 When I first got introduced to this model , I got extremely confused sensing something fishy.This term
 
-$
+$$
 \varepsilon=\sqrt{\frac{\log(2/\delta)}{2n}}.
 $$
 
