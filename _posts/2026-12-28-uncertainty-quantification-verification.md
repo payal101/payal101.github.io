@@ -22,7 +22,7 @@ This can be given in two ways you allow the model to make mistakes in a particul
 
 Despite all of this,you need reliable guarantees.
 
-. Consider this 2009 Bennett, C. M., Wolford, G. L., & Miller, M. B. (2009) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
+Consider this 2009 Bennett, C. M., Wolford, G. L., & Miller, M. B. (2009) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
 
 It reported that the brain had active regions, though the fish was unalive.
 
@@ -60,17 +60,19 @@ Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a c
 
 ## Building the verification machine
 
-- **$1-\delta$** — Confidence level of your testing machine.
-- **$1-\alpha$** — Desired coverage of your model’s prediction intervals.
-- **$\varepsilon$** — Upper bound on the difference between empirical and true coverage, with confidence $1-\delta$.
-- **$p$** — True probability that the prediction interval contains the actual value.
-- **$\hat p$** — Empirical probability of coverage, calculated from test samples.
+- **$$1-\delta$$** — Confidence level of your testing machine.
+- **$$1-\alpha$$** — Desired coverage of your model’s prediction intervals.
+- **$$\varepsilon$$** — Upper bound on the difference between empirical and true coverage, with confidence $$1-\delta$$.
+- **$$p$$** — True probability that the prediction interval contains the actual value.
+- **$$\hat p$$** — Empirical probability of coverage, calculated from test samples.
 
 The key equation is
 
-$
+
+$$
 \Pr(|\hat p-p|\leq\varepsilon)\geq 1-\delta
-$
+$$
+
 
 During my internship at TIFR Mumbai we constructed this machine / algorithm
 
@@ -128,7 +130,7 @@ $$
 $$
 
 
-$\delta$ is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of $$\hat p$$.
+$$\delta$$ is the tester’s choice to decide on how reliable your model is i.e it did not just get lucky by reporting a high value of $$\hat p$$.
 
 Here , it means that with $$\delta=0.05$$ i.e 95 percent confidence the difference between your empirical probability and true value should not exceed by the hoeffding  term.
 
@@ -150,9 +152,9 @@ p\geq \hat p-\sqrt{\frac{\log(2/\delta)}{2n}}\geq 1-\alpha \quad \text{(when the
 $$
 
 
-.$\alpha$ is the allowed miss-rate for your  model to give wrong prediction sets. and $$\varepsilon$$ controls the gap  between your empirical and true value.
+$$\alpha$$ is the allowed miss-rate for your  model to give wrong prediction sets. and $$\varepsilon$$ controls the gap  between your empirical and true value.
 
-Epsilon is the hoeffindg bound.
+Epsilon is the Hoeffding bound.
 
 
 $$
@@ -162,7 +164,7 @@ $$
 
 This testing machine checks whether $$\hat p-\varepsilon\geq 1-\alpha$$. If $$\hat p-\varepsilon<1-\alpha$$, your model may have just gotten lucky on the test sample. If $$\hat p-\varepsilon\geq 1-\alpha$$, then with confidence at least $$1-\delta$$, you can conclude that the true coverage satisfies $$p\geq 1-\alpha$$. 
 
-$$p$$ is the true achieved probability by $$p$$ of every model, it can be different for every algorithm.I am am using the words  algorithm and model exchangeably. 
+$$p$$ is the true achieved probability by $$p$$ of every model, it can be different for every algorithm.I am using the words  algorithm and model exchangeably. 
 
 
 
@@ -183,12 +185,12 @@ Which makes sense, since machine learning is under the philosophy on how models 
 $$\hat p$$ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
 You test on whether these predictions are reliable.
 
-Now , you construct epsilion
+Now , you construct epsilon
 $$
 \varepsilon=\sqrt{\frac{\log(2/0.05)}{2(20)}}=\sqrt{\frac{\log(40)}{40}}\approx 0.304
 $$
 
-Use the testing machine $\hat p-\varepsilon=$
+Use the testing machine $$\hat p-\varepsilon=$$
 $$
 \hat p-\varepsilon=0.95-0.304=0.646
 $$
