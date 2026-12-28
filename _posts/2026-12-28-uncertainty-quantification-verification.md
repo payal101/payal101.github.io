@@ -6,6 +6,8 @@ permalink: /uncertainty-quantification-verification/
 category: "Uncertainty quantification"
 ---
 
+## Uncertainty quantification
+
 Uncertainty quantification is primarily based on Bayesian thinking, which tangibly represents both the epistemic and aleatoric uncertainty.
 
 Epistemic uncertainty is when you lack data and your model mis-reads or provides “wrong” readings due to less data which can be controlled over.
@@ -44,23 +46,25 @@ You would not want your set size to be the Universe (U) just to report the model
 
 Hence for me it was quite hard for me to digest bayesian thinking.  
 
+Why UQ needs verification.
+
 Pr(|p̂ − p| ≥ ε) ≤ 2 exp(−2nε²) 
 
 
 
 Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give tight upper bounds to the prediction.
 
+## Building the verification machine
+
 During my internship at TIFR Mumbai we constructed this machine / algorithm
 
 Your model gives a  predictive interval for your input x.
 
-I(x) = [L(x), U(x)] 
+ I (x) = [L(x), U(x)] with the goal of  p = Pr(Y ∈ I(X)) ≥ 1 − α. 
+ 
+Our p is unknown hence we use alpha as the replacement.
 
-Now, this should hold with a given “1-alpha” confidence here alpha is 0.1.p ≥ 1 − α 
-
-
-
-Hence your model should have the correct confidence interval i.e holding the true value with 90 percent of the time.
+Hence your model should have the correct confidence interval i.e holding the true value 90 percent of the time.
 
 Let’s suppose you play a game, if you answer correctly then you have +1  and 0 if wrong.
 
@@ -68,17 +72,25 @@ This is our indicator function.
 
 Zᵢ = 1{Yᵢ ∈ I(Xᵢ)} (1 if Yᵢ ∈ I(Xᵢ), 0 if Yᵢ ∉ I(Xᵢ)) 
 
-The empirical probability of coverage is  p ^. 
+The empirical probability of coverage is   p̂.
 
 This system is Bernoulli in nature. Therefore,the true expectation of  p hat is p itself.
 
 p̂ = (1/n) ∑ᵢ₌₁ⁿ Zᵢ with E[p̂] = p 
+```
+P̂ can get lucky if the number of samples are very less.For example if the empirical value for 20 patients is 0.95
+You test on whether these predictions are reliable.
 
+Now , you construct epsilion
+=(2/0.05)220=(40)400.304
 
+Use the testing machine p̂-epsilon= 
+p-=0.95-0.304=0.646
+Which is very less than our desired confidence score of 1-alpha 
+0.646<0.90.
+```
 
 The probability that the absolute difference between p hat and p can is bounded by the chernoff bound
-
-|p̂ − p| ≤ √(log(2/δ) / 2n) 
 
 Note:
 
@@ -119,13 +131,12 @@ P is the true achieved probability by p of every model, it can be different for 
 
 
 
-There is no scam.When I first got introduced to this model , I got extremely confused sensing something fishy.This term
+## There is no scam
+
+When I first got introduced to this model , I got extremely confused sensing something fishy.This term
 
 =(2/)2n 
 
 The more you increase the number of samples the smaller the value of epsilon and hence closer you are to p.
 
 Which makes sense, since machine learning is under the philosophy on how models learn better as they learn more and more number of samples.
-
-
-  
