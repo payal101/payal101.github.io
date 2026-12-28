@@ -60,6 +60,18 @@ Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a c
 
 ## Building the verification machine
 
+- **$1-\delta$** — Confidence level of your testing machine.
+- **$1-\alpha$** — Desired coverage of your model’s prediction intervals.
+- **$\varepsilon$** — Upper bound on the difference between empirical and true coverage, with confidence $1-\delta$.
+- **$p$** — True probability that the prediction interval contains the actual value.
+- **$\hat p$** — Empirical probability of coverage, calculated from test samples.
+
+The key equation is
+
+$
+\Pr(|\hat p-p|\leq\varepsilon)\geq 1-\delta
+$
+
 During my internship at TIFR Mumbai we constructed this machine / algorithm
 
 Your model gives a  predictive interval for your input $$x$$.
