@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Why Epistemic Uncertainty Breaks Bayesian Linear Regression"
 date: 2026-11-28
