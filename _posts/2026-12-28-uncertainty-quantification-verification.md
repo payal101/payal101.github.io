@@ -20,7 +20,7 @@ This can be given in two ways you allow the model to make mistakes in a particul
 
 Despite all of this,you need reliable guarantees.
 
-Consider this 2009 [Bennett, Baird, Miller and Wolford (2009)](https://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
+Consider this [Bennett, Baird, Miller and Wolford (2009)](https://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
 
 It reported that the brain had active regions, though the fish was unalive.
 
