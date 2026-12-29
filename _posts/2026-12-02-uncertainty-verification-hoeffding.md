@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Uncertainty Verification with Hoeffding's Inequality"
 date: 2026-12-02
