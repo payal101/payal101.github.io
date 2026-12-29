@@ -16,11 +16,11 @@ While aleatoric uncertainty you do not have control over, very analogous to laws
 
 Bayesian framework is useful to give every point prediction the model spits out with a given range. which you would like to rely on.
 
-This can be given in two ways you allow the model to make mistakes in a particular interval/threshold or the model gives its most likely predictions in descending order of elements in a set, which is what conformal prediction does.
+This can be given in two ways you allow the model to make mistakes in a particular interval/threshold or the model gives its most likely predictions in descending order of elements in a set, which is what [conformal prediction](https://arxiv.org/abs/2107.07511) does.
 
 Despite all of this,you need reliable guarantees.
 
-Consider this 2009 Bennett, C. M., Wolford, G. L., & Miller, M. B. (2009) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
+Consider this 2009 [Bennett, Baird, Miller and Wolford (2009)](https://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf) salmon experiments.Where fmri’s were used in the experiment on the fish’s brain.
 
 It reported that the brain had active regions, though the fish was unalive.
 
@@ -36,7 +36,7 @@ While the frequentist thinking is useful due its simplified nature of creating c
 
 Such plug in models do not give or quantify the noise you would like to see.
 
-Speaking of confidence intervals I learnt even stronger demands or concepts such as confidence sequences  Xu, Z., Wang, R., & Ramdas, A. (2024). Post-selection inference for e-value based confidence intervals. Electronic Journal of Statistics, 18. [https://doi.org/10.1214/24-ejs2253](https://doi.org/10.1214/24-ejs2253) .You would like your model to be so good that it gives out a stream of confidence intervals in a descending manner and you want your true value to be present in each of them. 
+Speaking of confidence intervals I learnt even stronger demands or concepts such as [confidence sequences](https://doi.org/10.1214/20-AOS1991). Related work on post-selection inference — Xu, Z., Wang, R., & Ramdas, A. (2024). Post-selection inference for e-value based confidence intervals. Electronic Journal of Statistics, 18. [https://doi.org/10.1214/24-ejs2253](https://doi.org/10.1214/24-ejs2253) .You would like your model to be so good that it gives out a stream of confidence intervals in a descending manner and you want your true value to be present in each of them. 
 
 Controlling the size of such confidence intervals is also equally important.
 
@@ -53,7 +53,7 @@ Why UQ needs verification.
 ## Building the verification machine
 
 
-Upper bounds are a useful tool to control this.Chernoff-Hoeffding Bounds are a classical example of concentration inequalities which give tight upper bounds to the prediction.
+Upper bounds are a useful tool to control this.[Chernoff-Hoeffding Bounds](https://doi.org/10.1080/01621459.1963.10500830) are a classical example of concentration inequalities which give tight upper bounds to the prediction.
 
 $$
 \Pr(|\hat p-p|\geq\varepsilon)\leq 2\exp(-2n\varepsilon^2)
